@@ -35,7 +35,7 @@ export function formatInBase(value, base, groupBinary = true) {
 export function getBinarySteps(value) {
   const negative = value < 0n;
   let current = negative ? -value : value;
-  if (current === 0n) return [{ quotient: "0", remainder: "0" }];
+  if (current === 0n) return [{ dividend: "0", quotient: "0", remainder: "0" }];
   const rows = [];
   while (current > 0n) {
     const quotient = current / 2n;

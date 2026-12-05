@@ -28,5 +28,5 @@ test("menolak digit yang tidak sesuai basis", () => {
 });
 test("menghasilkan langkah pembagian biner", () => {
   assert.deepEqual(getBinarySteps(10n).map((row) => row.remainder), ["0", "1", "0", "1"]);
-  assert.deepEqual(getBinarySteps(0n), [{ quotient: "0", remainder: "0" }]);
+  assert.deepEqual(getBinarySteps(0n), [{ dividend: "0", quotient: "0", remainder: "0" }]);
 });
