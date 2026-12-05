@@ -95,13 +95,33 @@ function updateFromCustom() {
 }
 function hideKeypad() { keypad.hidden = true; activeKeypadField = null; }
 function showKeypad(fieldKey) {
-  if (!["binary", "octal", "decimal"].includes(fieldKey)) { hideKeypad(); return; }
   activeKeypadField = fieldKey;
-  const digits = fieldKey === "binary" ? ["1", "0"] : fieldKey === "octal" ? ["1", "2", "3", "4", "5", "6", "7", "0"] : ["1", "2", "3", "4", "5", "6", "7", "8", "9", "−", "0"];
-  const title = fieldKey === "binary" ? "KEYPAD BINER · 0–1" : fieldKey === "octal" ? "KEYPAD OKTAL · 0–7" : "KEYPAD DESIMAL · 0–9";
+  let digits;
+  let title;
+  if (fieldKey === "binary") {
+    digits = "01".split("");
+    title = "KEYPAD BINER · BASIS 2";
+  } else if (fieldKey === "octal") {
+    digits = "01234567".split("");
+    title = "KEYPAD OKTAL · BASIS 8";
+  } else if (fieldKey === "decimal") {
+    digits = "0123456789".split("");
+    title = "KEYPAD DESIMAL · BASIS 10";
+  } else if (fieldKey === "hex") {
+    digits = "0123456789ABCDEF".split("");
+    title = "KEYPAD HEXADESIMAL · BASIS 16";
+  } else if (fieldKey === "custom") {
+    const base = Number(customBase.value);
+    digits = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ".slice(0, base).split("");
+    title = "KEYPAD KUSTOM · BASIS " + base;
+  } else {
+    hideKeypad();
+    return;
+  }
   keypad.innerHTML = '<p class="keypad-title">' + title + '</p><div class="key-grid">' +
     digits.map((digit) => '<button type="button" class="key-button" data-key="' + digit + '">' + digit + '</button>').join("") +
-    '<button type="button" class="key-button utility" data-action="backspace">⌫ Hapus 1</button>' +
+    '<button type="button" class="key-button utility" data-key="-">−</button>' +
+    '<button type="button" class="key-button utility" data-action="backspace">⌫</button>' +
     '<button type="button" class="key-button utility wide" data-action="clear">Hapus semua</button></div>';
   keypad.hidden = false;
 }
@@ -118,8 +138,9 @@ for (const key of Object.keys(BASES)) {
   fields[key].addEventListener("keydown", (event) => { if (event.key === "Enter") event.preventDefault(); });
 }
 customInput.addEventListener("input", updateFromCustom);
-customInput.addEventListener("focus", hideKeypad);
+customInput.addEventListener("focus", () => showKeypad("custom"));
 customBase.addEventListener("change", () => {
+  if (activeKeypadField === "custom") showKeypad("custom");
   if (customInput.value.trim()) updateFromCustom();
   else {
     const activeKey = Object.keys(BASES).find((key) => fields[key].value.trim() && !document.querySelector('[data-field="' + key + '"]').classList.contains("invalid"));
@@ -134,7 +155,7 @@ keypad.addEventListener("pointerdown", (event) => {
 keypad.addEventListener("click", (event) => {
   const button = event.target.closest("button");
   if (!button || !activeKeypadField) return;
-  const input = fields[activeKeypadField];
+  const input = activeKeypadField === "custom" ? customInput : fields[activeKeypadField];
   if (button.dataset.action === "clear") {
     input.value = ""; input.dispatchEvent(new Event("input", { bubbles: true })); input.focus({ preventScroll: true }); return;
   }
@@ -145,7 +166,7 @@ keypad.addEventListener("click", (event) => {
     else if (start > 0) input.setRangeText("", start - 1, start, "end");
     input.dispatchEvent(new Event("input", { bubbles: true })); input.focus({ preventScroll: true }); return;
   }
-  const value = button.dataset.key === "−" ? "-" : button.dataset.key;
+  const value = button.dataset.key;
   insertAtCursor(input, value);
 });
 document.getElementById("reset-button").addEventListener("click", () => {
