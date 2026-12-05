@@ -40,7 +40,7 @@
         <div class="input-line"><input id="hex" inputmode="none" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Contoh: AC"><button class="copy-button" type="button" data-copy="hex" aria-label="Salin heksadesimal">Salin</button></div>
         <p class="field-error" id="hex-error" aria-live="polite"></p>
       </div>
-      <div id="keypad" class="keypad" hidden aria-label="Keypad angka"></div>
+      <div id="keypad" class="keypad" hidden aria-label="Keyboard basis angka"></div>
       <div class="actions"><button id="reset-button" class="secondary-button" type="button">↺ Reset</button></div>
     </section>
 
@@ -48,7 +48,7 @@
       <div class="section-heading"><div><p class="eyebrow">FITUR TAMBAHAN</p><h2 id="custom-title">Basis kustom</h2></div><span class="range-label">2–36</span></div>
       <p class="hint">Pilih basis, lalu masukkan angka memakai keyboard internal. Tombol akan menyesuaikan digit yang valid untuk basis tersebut.</p>
       <div class="custom-line custom-select-line"><label class="sr-only" for="custom-base">Pilih basis kustom</label><select id="custom-base"></select><label class="sr-only" for="custom-input">Angka basis kustom</label><input id="custom-input" inputmode="none" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Masukkan angka"></div>
-      <p class="field-error" id="custom-error" aria-live="polite"></p>
+      <p class="field-error" id="custom-error" aria-live="polite"></p><div id="custom-keypad" class="keypad" hidden aria-label="Keyboard basis kustom"></div>
       <div class="custom-line custom-result-line"><input id="custom-result" readonly aria-label="Hasil konversi ke basis kustom" placeholder="Hasil basis kustom"><button class="copy-button" type="button" data-copy="custom-result" aria-label="Salin hasil basis kustom">Salin</button></div>
     </section>
 
