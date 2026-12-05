@@ -133,15 +133,16 @@ for (const key of Object.keys(BASES)) {
 customInput.addEventListener("input", updateFromCustom);
 customInput.addEventListener("focus", () => showKeypad("custom"));
 customBase.addEventListener("change", () => {
-  if (document.activeElement === customInput) showCustomKeypad();
-  if (activeKeypadField === "custom") showKeypad("custom");
   if (customInput.value.trim()) updateFromCustom();
   else {
     const activeKey = Object.keys(BASES).find((key) => fields[key].value.trim() && !document.querySelector('[data-field="' + key + '"]').classList.contains("invalid"));
-    if (!activeKey) return;
-    try { customResult.value = formatInBase(parseInBase(fields[activeKey].value, BASES[activeKey]), Number(customBase.value)); }
-    catch { customResult.value = ""; }
+    if (activeKey) {
+      try { customResult.value = formatInBase(parseInBase(fields[activeKey].value, BASES[activeKey]), Number(customBase.value)); }
+      catch { customResult.value = ""; }
+    }
   }
+  // Otomatis pindah ke kolom input dan buka keyboard internal setelah basis dipilih.
+  customInput.focus({ preventScroll: true });
 });
 function attachKeypad(container) {
   container.addEventListener("pointerdown", (event) => {
