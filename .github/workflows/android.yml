@@ -76,7 +76,7 @@ jobs:
                   name_found = True
           if not code_found or not name_found:
               raise SystemExit("Could not safely set Android versionCode/versionName")
-          p.write_text("\\n".join(lines) + "\\n")
+          p.write_text(chr(10).join(lines) + chr(10))
           PY
 
       - name: Build debug APK
