@@ -1,0 +1,98 @@
+name: BasisX Android Build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: basisx-android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test-and-build:
+    name: Test and build Android APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install ImageMagick
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y imagemagick
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run converter tests
+        run: npm test
+
+      - name: Prepare Android icon and splash assets
+        run: |
+          mkdir -p resources
+          convert resources/icon.svg -background none -resize 1024x1024 resources/icon.png
+          convert resources/splash.svg -background "#07111f" -resize 2732x2732 resources/splash.png
+          npx capacitor-assets generate --android
+
+      - name: Create and sync Android project
+        run: |
+          npx cap add android
+          npx cap sync android
+
+      - name: Set Android version metadata
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          p = Path("android/app/build.gradle")
+          source = p.read_text()
+          source, code_count = re.subn(r'versionCode\\s+\\d+', 'versionCode 1', source, count=1)
+          source, name_count = re.subn(r'versionName\\s+["\\'][^"\\']+["\\']', 'versionName "1.0.0"', source, count=1)
+          if code_count != 1 or name_count != 1:
+              raise SystemExit("Could not safely set Android versionCode/versionName")
+          p.write_text(source)
+          PY
+
+      - name: Build debug APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug
+
+      - name: Rename APK
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk BasisX-v1.0.0.apk
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: BasisX-v1.0.0
+          path: BasisX-v1.0.0.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: BasisX v1.0.0
+          generate_release_notes: true
+          files: BasisX-v1.0.0.apk
