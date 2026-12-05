@@ -7,10 +7,12 @@ const customInput = document.getElementById("custom-input");
 const customResult = document.getElementById("custom-result");
 const customError = document.getElementById("custom-error");
 const keypad = document.getElementById("keypad");
+const customKeypad = document.getElementById("custom-keypad");
 const stepsContent = document.getElementById("steps-content");
 const toast = document.getElementById("toast");
 let toastTimer;
 let activeKeypadField = null;
+let activeKeypadInput = null;
 
 for (let base = 2; base <= 36; base += 1) {
   const option = document.createElement("option");
@@ -93,37 +95,28 @@ function updateFromCustom() {
     stepsContent.innerHTML = '<p class="empty-state">Periksa angka sesuai basis kustom yang dipilih.</p>';
   }
 }
-function hideKeypad() { keypad.hidden = true; activeKeypadField = null; }
-function showKeypad(fieldKey) {
+function hideKeypad() { keypad.hidden = true; customKeypad.hidden = true; activeKeypadField = null; activeKeypadInput = null; }
+function renderKeypad(container, input, base, title, fieldKey) {
   activeKeypadField = fieldKey;
-  let digits;
-  let title;
-  if (fieldKey === "binary") {
-    digits = "01".split("");
-    title = "KEYPAD BINER · BASIS 2";
-  } else if (fieldKey === "octal") {
-    digits = "01234567".split("");
-    title = "KEYPAD OKTAL · BASIS 8";
-  } else if (fieldKey === "decimal") {
-    digits = "0123456789".split("");
-    title = "KEYPAD DESIMAL · BASIS 10";
-  } else if (fieldKey === "hex") {
-    digits = "0123456789ABCDEF".split("");
-    title = "KEYPAD HEXADESIMAL · BASIS 16";
-  } else if (fieldKey === "custom") {
-    const base = Number(customBase.value);
-    digits = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ".slice(0, base).split("");
-    title = "KEYPAD KUSTOM · BASIS " + base;
-  } else {
-    hideKeypad();
-    return;
-  }
-  keypad.innerHTML = '<p class="keypad-title">' + title + '</p><div class="key-grid">' +
-    digits.map((digit) => '<button type="button" class="key-button" data-key="' + digit + '">' + digit + '</button>').join("") +
+  activeKeypadInput = input;
+  const symbols = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ".slice(0, base).split("");
+  container.innerHTML = '<p class="keypad-title">' + title + '</p><div class="key-grid alpha-grid">' +
+    symbols.map((digit) => '<button type="button" class="key-button" data-key="' + digit + '">' + digit + '</button>').join("") +
     '<button type="button" class="key-button utility" data-key="-">−</button>' +
     '<button type="button" class="key-button utility" data-action="backspace">⌫</button>' +
     '<button type="button" class="key-button utility wide" data-action="clear">Hapus semua</button></div>';
-  keypad.hidden = false;
+  container.hidden = false;
+}
+function showKeypad(fieldKey) {
+  if (!["binary", "octal", "decimal", "hex"].includes(fieldKey)) { hideKeypad(); return; }
+  customKeypad.hidden = true;
+  const base = BASES[fieldKey];
+  const title = fieldKey === "hex" ? "KEYBOARD HEKSADESIMAL · 0–9, A–F" : "KEYPAD " + fieldKey.toUpperCase() + " · BASIS " + base;
+  renderKeypad(keypad, fields[fieldKey], base, title, fieldKey);
+}
+function showCustomKeypad() {
+  keypad.hidden = true;
+  renderKeypad(customKeypad, customInput, Number(customBase.value), "KEYBOARD KUSTOM · BASIS " + customBase.value, "custom");
 }
 function insertAtCursor(input, text) {
   const start = input.selectionStart ?? input.value.length;
@@ -140,6 +133,7 @@ for (const key of Object.keys(BASES)) {
 customInput.addEventListener("input", updateFromCustom);
 customInput.addEventListener("focus", () => showKeypad("custom"));
 customBase.addEventListener("change", () => {
+  if (document.activeElement === customInput) showCustomKeypad();
   if (activeKeypadField === "custom") showKeypad("custom");
   if (customInput.value.trim()) updateFromCustom();
   else {
@@ -149,26 +143,29 @@ customBase.addEventListener("change", () => {
     catch { customResult.value = ""; }
   }
 });
-keypad.addEventListener("pointerdown", (event) => {
-  if (event.target.closest("button")) event.preventDefault();
-});
-keypad.addEventListener("click", (event) => {
-  const button = event.target.closest("button");
-  if (!button || !activeKeypadField) return;
-  const input = activeKeypadField === "custom" ? customInput : fields[activeKeypadField];
-  if (button.dataset.action === "clear") {
-    input.value = ""; input.dispatchEvent(new Event("input", { bubbles: true })); input.focus({ preventScroll: true }); return;
-  }
-  if (button.dataset.action === "backspace") {
-    const start = input.selectionStart ?? input.value.length;
-    const end = input.selectionEnd ?? input.value.length;
-    if (start !== end) input.setRangeText("", start, end, "end");
-    else if (start > 0) input.setRangeText("", start - 1, start, "end");
-    input.dispatchEvent(new Event("input", { bubbles: true })); input.focus({ preventScroll: true }); return;
-  }
-  const value = button.dataset.key;
-  insertAtCursor(input, value);
-});
+function attachKeypad(container) {
+  container.addEventListener("pointerdown", (event) => {
+    if (event.target.closest("button")) event.preventDefault();
+  });
+  container.addEventListener("click", (event) => {
+    const button = event.target.closest("button");
+    if (!button || !activeKeypadInput || container.hidden) return;
+    const input = activeKeypadInput;
+    if (button.dataset.action === "clear") {
+      input.value = ""; input.dispatchEvent(new Event("input", { bubbles: true })); input.focus({ preventScroll: true }); return;
+    }
+    if (button.dataset.action === "backspace") {
+      const start = input.selectionStart ?? input.value.length;
+      const end = input.selectionEnd ?? input.value.length;
+      if (start !== end) input.setRangeText("", start, end, "end");
+      else if (start > 0) input.setRangeText("", start - 1, start, "end");
+      input.dispatchEvent(new Event("input", { bubbles: true })); input.focus({ preventScroll: true }); return;
+    }
+    insertAtCursor(input, button.dataset.key);
+  });
+}
+attachKeypad(keypad);
+attachKeypad(customKeypad);
 document.getElementById("reset-button").addEventListener("click", () => {
   for (const input of Object.values(fields)) input.value = "";
   customInput.value = ""; customResult.value = ""; customBase.value = "2";
