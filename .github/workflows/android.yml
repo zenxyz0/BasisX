@@ -62,14 +62,21 @@ jobs:
         run: |
           python3 - <<'PY'
           from pathlib import Path
-          import re
           p = Path("android/app/build.gradle")
-          source = p.read_text()
-          source, code_count = re.subn(r"versionCode\\s+\\d+", "versionCode 1", source, count=1)
-          source, name_count = re.subn(r"""versionName\\s+["'][^"']+["']""", 'versionName "1.0.0"', source, count=1)
-          if code_count != 1 or name_count != 1:
+          lines = p.read_text().splitlines()
+          code_found = False
+          name_found = False
+          for index, line in enumerate(lines):
+              stripped = line.strip()
+              if stripped.startswith("versionCode "):
+                  lines[index] = line.split("versionCode", 1)[0] + "versionCode 1"
+                  code_found = True
+              elif stripped.startswith("versionName "):
+                  lines[index] = line.split("versionName", 1)[0] + 'versionName "1.0.0"'
+                  name_found = True
+          if not code_found or not name_found:
               raise SystemExit("Could not safely set Android versionCode/versionName")
-          p.write_text(source)
+          p.write_text("\\n".join(lines) + "\\n")
           PY
 
       - name: Build debug APK
