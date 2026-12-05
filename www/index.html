@@ -22,38 +22,41 @@
 
       <div class="field" data-field="binary">
         <label for="binary">Biner <span>Basis 2</span></label>
-        <div class="input-line"><input id="binary" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Contoh: 1010 1100"><button class="copy-button" type="button" data-copy="binary" aria-label="Salin biner">Salin</button></div>
+        <div class="input-line"><input id="binary" inputmode="none" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Contoh: 1010 1100"><button class="copy-button" type="button" data-copy="binary" aria-label="Salin biner">Salin</button></div>
         <p class="field-error" id="binary-error" aria-live="polite"></p>
       </div>
       <div class="field" data-field="octal">
         <label for="octal">Oktal <span>Basis 8</span></label>
-        <div class="input-line"><input id="octal" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Contoh: 254"><button class="copy-button" type="button" data-copy="octal" aria-label="Salin oktal">Salin</button></div>
+        <div class="input-line"><input id="octal" inputmode="none" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Contoh: 254"><button class="copy-button" type="button" data-copy="octal" aria-label="Salin oktal">Salin</button></div>
         <p class="field-error" id="octal-error" aria-live="polite"></p>
       </div>
       <div class="field" data-field="decimal">
         <label for="decimal">Desimal <span>Basis 10</span></label>
-        <div class="input-line"><input id="decimal" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="Contoh: 172"><button class="copy-button" type="button" data-copy="decimal" aria-label="Salin desimal">Salin</button></div>
+        <div class="input-line"><input id="decimal" inputmode="none" autocomplete="off" spellcheck="false" placeholder="Contoh: 172"><button class="copy-button" type="button" data-copy="decimal" aria-label="Salin desimal">Salin</button></div>
         <p class="field-error" id="decimal-error" aria-live="polite"></p>
       </div>
       <div class="field" data-field="hex">
-        <label for="hex">Heksadesimal <span>Basis 16</span></label>
+        <label for="hex">Heksadesimal <span>Basis 16 · QWERTY</span></label>
         <div class="input-line"><input id="hex" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Contoh: AC"><button class="copy-button" type="button" data-copy="hex" aria-label="Salin heksadesimal">Salin</button></div>
         <p class="field-error" id="hex-error" aria-live="polite"></p>
       </div>
+      <div id="keypad" class="keypad" hidden aria-label="Keypad angka"></div>
       <div class="actions"><button id="reset-button" class="secondary-button" type="button">↺ Reset</button></div>
     </section>
 
     <section class="panel custom-panel" aria-labelledby="custom-title">
       <div class="section-heading"><div><p class="eyebrow">FITUR TAMBAHAN</p><h2 id="custom-title">Basis kustom</h2></div><span class="range-label">2–36</span></div>
-      <p class="hint">Konversi ke basis pilihan, termasuk basis yang tidak umum.</p>
-      <div class="custom-line"><label class="sr-only" for="custom-base">Pilih basis kustom</label><select id="custom-base"></select><input id="custom-result" readonly aria-label="Hasil basis kustom" placeholder="Hasil akan muncul di sini"><button class="copy-button" type="button" data-copy="custom-result" aria-label="Salin hasil basis kustom">Salin</button></div>
+      <p class="hint">Pilih basis, lalu masukkan angka memakai keyboard QWERTY. Digit 0–9 dan A–Z tersedia sesuai basis.</p>
+      <div class="custom-line custom-select-line"><label class="sr-only" for="custom-base">Pilih basis kustom</label><select id="custom-base"></select><label class="sr-only" for="custom-input">Angka basis kustom</label><input id="custom-input" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Masukkan angka"></div>
+      <p class="field-error" id="custom-error" aria-live="polite"></p>
+      <div class="custom-line custom-result-line"><input id="custom-result" readonly aria-label="Hasil konversi ke basis kustom" placeholder="Hasil basis kustom"><button class="copy-button" type="button" data-copy="custom-result" aria-label="Salin hasil basis kustom">Salin</button></div>
     </section>
 
     <section class="panel steps-panel" aria-labelledby="steps-title">
       <div class="section-heading"><div><p class="eyebrow">CARA KERJA</p><h2 id="steps-title">Langkah konversi</h2></div></div>
       <div id="steps-content" class="steps-content"><p class="empty-state">Masukkan angka untuk melihat proses konversi desimal ke biner.</p></div>
     </section>
-    <footer><span>BasisX v1.0.0</span><span>Berjalan lokal · Tanpa internet</span></footer>
+    <footer><span>BasisX v1.1.0</span><span>Berjalan lokal · Tanpa internet</span></footer>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
   </main>
   <script type="module" src="assets/js/app.js"></script>
