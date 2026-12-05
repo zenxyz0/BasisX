@@ -3,16 +3,19 @@
   "version": "1.0.0",
   "private": true,
   "description": "Konverter basis bilangan offline: biner, oktal, desimal, heksadesimal, dan basis kustom.",
+  "type": "module",
   "scripts": {
+    "test": "node --test",
     "android:add": "cap add android",
     "android:sync": "cap sync android",
-    "android:open": "cap open android"
+    "android:build": "cd android && ./gradlew assembleDebug"
   },
   "dependencies": {
     "@capacitor/android": "^7.0.0",
     "@capacitor/core": "^7.0.0"
   },
   "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
     "@capacitor/cli": "^7.0.0"
   }
 }

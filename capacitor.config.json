@@ -1,5 +1,6 @@
 {
-  "appId": "com.basisx.converter",
+  "appId": "com.zenxyz0.basisx",
   "appName": "BasisX",
-  "webDir": "www"
+  "webDir": "www",
+  "bundledWebRuntime": false
 }

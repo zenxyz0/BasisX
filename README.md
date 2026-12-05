@@ -1,8 +1,47 @@
-# BasisX
+# BasisX v1.0.0
 
-Konverter basis bilangan ringan dengan tema gelap neon biru. Aplikasi berjalan secara lokal dan tidak membutuhkan API, CDN, font internet, atau koneksi internet.
+Konverter basis bilangan ringan dan offline. Mendukung biner (2), oktal (8), desimal (10), heksadesimal (16), serta basis kustom 2â€“36.
 
-## Fitu‚‚‹HÛÛ™\œÚH™X[][YH[\˜Hš[™\‹ÚÝ[\Ú[X[[ˆZÜØY\Ú[X[‚‹H˜\Ú\ÈÝ\ÝÛHˆØ[\ZHÍ‹‚‹HY[™ZÝ[™È[™ÚØH™YØ]Yˆ[ˆ[™ÚØH™\Ø\ˆY[™ÙÝ[˜ZØ[ˆšYÒ[‚‹H[™Ù[Û\ÚØ[ˆš[™\ˆ\ˆYÚ][ˆZÜØY\Ú[X[\Yˆ™\Ø\‹‚‹HÛX›ÛØ[[ˆ[™Ø[ˆ[\[ˆ˜[ZË‚‹H[™ÚØZÛÛ™\œÚH[ZÈ[™ÚØHØ[\ZHMˆš]‚‹H™\Ù]‚‹H[\›]ZØH™\ÜÛœÚYˆ[ˆÙ™›[™K‚‚ˆÈÈÝZÝ\‚‚˜^˜\Ú\ÖÂ¸¥'8¥ 8¥ ÝÝËÂ¸¥ ˆ8¥'8¥ 8¥ [™^š[¸¥ ˆ8¥%8¥ 8¥ XÛÛ‹œÝ™Â¸¥'8¥ 8¥ XÚØYÙKšœÛÛ‚¸¥'8¥ 8¥ Ø\XÚ]Ü‹˜ÛÛ™šYËšœÛÛ‚¸¥'8¥ 8¥ ™Ú]YÛ›Ü™B¸¥%8¥ 8¥ ‘PQQK›Y˜‚ˆÈÈ˜[[™ÚØ[ˆ[™ÜÝ[™Â‚ZØHÝÝËÚ[™^š[Hœ›ÝÜÙ\ˆ[Ù\›‹ˆYZÈ\›HÙ\™\ˆ]]H[œÝ[\ÚH\[™[˜ÞK‚‚ˆÈÈY[žZX\Ø[ˆ[™›ÚY‚”\œÞX\˜][Žˆ›ÙKšœËœK[™›ÚYÝY[Ë[ˆ[™›ÚYÑË‚‚˜˜\Ú›œH[œÝ[›œØ\Y[™›ÚY›œØ\Þ[˜È[™›ÚY›œØ\Ü[ˆ[™›ÚY˜‚’šZØH›Û\ˆ[™›ÚYÝYZYK˜[™Ø[ˆ˜[[šØ[ˆœØ\Y[™›ÚYYÚKˆÙ][ZY[™ÝX˜Z\ÚHÝÝØ˜[[šØ[Ž‚‚˜˜\Ú›œØ\Þ[˜È[™›ÚY˜‚‘H[™›ÚYÝY[È[Z
-ŠZ[ˆZ[[™JÊHÈTÊÊHˆZ[TÊÊJŠ‹‚‚ˆÈÈZÛÛ‚‚˜ÝÝËÚXÛÛ‹œÝ™ØY[ZZÛÛˆ™ZÝÜˆ[ZÈ[\[[ˆÙXœÚ]Kˆ[ZÈZÛÛˆ][˜Ú\ˆ[™›ÚYX]\Ù]‘ËÐY\]™HXÛÛˆY[[ZH
-Š’[XYÙH\ÜÙ]
-ŠˆH[™›ÚYÝY[ËˆÕ‘ÈÙXœÚ]HYZÈÝÛX]\ÈY[š˜YHZÛÛˆ][˜Ú\ˆ[™›ÚY‚‚ˆÈÈ[™ÝZšX[ˆX[X[‚‹H\Ú[X[MXY[™Ú\Ú[Ø[ˆš[™\ˆLLLHLLLXÚÝ[ÍÍØ[ˆZÜØY\Ú[X[‘˜‚‹HZÜØY\Ú[X[‘˜Y[™Ú\Ú[Ø[ˆ\Ú[X[MX‚‹H\Ú[X[LLY[™Ú\Ú[Ø[ˆš[™\ˆLLL‚‹H[œ]˜YHÛÛÛHš[™\ˆY[˜[\[Ø[ˆ\Ø[ˆ\œ›Ü‹‚‹H\Ú[X[LÌNNLMÍNLØ]\ZÝ\˜]‚‹HZšH˜\Ú\ÈÝ\ÝÛKØ[[‹™\Ù][ˆ[ÙH\Ø]Ø]‚‚ˆÈÈØ]][‚‚\ZØ\ÚHY[™ÙÝ[˜ZØ[ˆTHœ›ÝÜÙ\ˆÝ[™\ˆ[ZÈÛ\›Ø\™ˆšZØHZÜÙ\ÈÛ\›Ø\™YZÈ\œÙYXH[[HÛÛZÜÈ\[K\ZØ\ÚHY[˜ÛØ˜H˜[˜XÚÈØ[[ˆÚØ[ˆ[™ÝZšX[ˆ\˜[™ÚØ]žX]H]\\Ø\˜[šØ[‹‚
+## Fitur
+- Konversi langsung antarbasis.
+- Bilangan negatif dan bilangan besar menggunakan JavaScript BigInt.
+- Validasi digit berdasarkan basis.
+- Salin hasil ke clipboard.
+- Langkah pembagian desimal ke biner untuk angka hingga 32 bit.
+- Berjalan lokal tanpa CDN atau koneksi internet.
+
+## Menjalankan versi web
+Buka `www/index.html` melalui server lokal statis. Tidak ada proses build frontend.
+
+## Menjalankan pengujian
+Memerlukan Node.js 20 atau lebih baru.
+
+```bash
+npm install
+npm test
+```
+
+## Build APK Android
+Memerlukan Node.js 20+, Java 21, Android SDK, dan Android Build Tools.
+
+```bash
+npm install
+npx cap add android
+npx capacitor-assets generate --android
+npx cap sync android
+cd android
+./gradlew assembleDebug
+```
+
+APK debug berada di `android/app/build/outputs/apk/debug/app-debug.apk`.
+
+## Identitas Android
+- Nama: BasisX
+- Application ID: `com.zenxyz0.basisx`
+- Version name: `1.0.0`
+- Version code: `1`
+
+## Build otomatis
+GitHub Actions menjalankan pengujian dan build APK. Push tag `v1.0.0` akan membuat GitHub Release berisi APK debug.
+
+> APK debug cocok untuk pengujian dan pemasangan manual. Untuk distribusi publik di Play Store, buat APK/AAB release yang ditandatangani dengan keystore pribadi.
