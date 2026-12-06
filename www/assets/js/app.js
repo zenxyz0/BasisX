@@ -131,7 +131,7 @@ for (const key of Object.keys(BASES)) {
   fields[key].addEventListener("keydown", (event) => { if (event.key === "Enter") event.preventDefault(); });
 }
 customInput.addEventListener("input", updateFromCustom);
-customInput.addEventListener("focus", () => showKeypad("custom"));
+customInput.addEventListener("focus", showCustomKeypad);
 customBase.addEventListener("change", () => {
   if (customInput.value.trim()) updateFromCustom();
   else {
