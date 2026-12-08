@@ -1,0 +1,46 @@
+name: Bug report
+description: Laporkan masalah atau kesalahan yang kamu temukan di BasisX.
+title: "[BUG] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Terima kasih sudah membantu memperbaiki BasisX. Isi detail berikut agar masalahnya mudah ditelusuri."
+  - type: textarea
+    id: description
+    attributes:
+      label: Deskripsi masalah
+      description: Jelaskan apa yang terjadi.
+      placeholder: Contohnya, hasil konversi basis 16 tidak sesuai...
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Langkah untuk memunculkan masalah
+      description: Tuliskan langkah-langkah yang dilakukan sebelum masalah muncul.
+      placeholder: "1. Buka BasisX\n2. Pilih basis...\n3. Masukkan angka..."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Hasil yang diharapkan
+      placeholder: Jelaskan hasil yang seharusnya muncul.
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Perangkat dan versi
+      description: Contoh Android 14, BasisX v1.0.0.
+      placeholder: Android ...
+    validations:
+      required: false
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot atau informasi tambahan
+      description: Tambahkan gambar atau detail lain jika membantu.
+    validations:
+      required: false
