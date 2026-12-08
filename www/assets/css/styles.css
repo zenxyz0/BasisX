@@ -8,3 +8,16 @@
 .key-button.wide{grid-column:span 2}
 @media(min-width:520px){.key-grid{grid-template-columns:repeat(8,minmax(0,1fr))}.key-button{min-height:44px}}
 @media(max-width:360px){.key-grid{gap:4px}.key-button{min-height:38px;font-size:12px}}
+
+/* Feedback actions */
+.feedback-panel h2{font-size:17px;margin:0;letter-spacing:-.2px}
+.feedback-panel .hint{margin:8px 0 14px}
+.feedback-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.feedback-button{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:45px;padding:0 12px;border:1px solid #315775;border-radius:10px;background:#122b44;color:#e9f2ff;text-decoration:none;font-size:12px;font-weight:800;transition:background .15s,border-color .15s}
+.feedback-button span{color:var(--cyan);font-size:16px}
+.feedback-button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.feedback-button:active{transform:scale(.98)}
+.bug-button{border-color:#75404c;background:#301d2b}
+.bug-button span{color:#ff9aa7}
+.feature-button{border-color:#315f72;background:#102b3a}
+@media(max-width:360px){.feedback-actions{grid-template-columns:1fr}.feedback-button{min-height:42px}}
