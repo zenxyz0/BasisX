@@ -1,0 +1,31 @@
+name: Feature request
+description: Usulkan fitur atau peningkatan untuk BasisX.
+title: "[FEATURE] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: "Ceritakan fitur yang kamu butuhkan dan alasan fitur tersebut berguna."
+  - type: textarea
+    id: problem
+    attributes:
+      label: Masalah atau kebutuhan
+      description: Hal apa yang ingin kamu selesaikan dengan fitur ini?
+      placeholder: Saya kesulitan ketika...
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Fitur yang diusulkan
+      description: Jelaskan cara kerja fitur yang kamu inginkan.
+      placeholder: Saya ingin BasisX bisa...
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatif atau contoh
+      description: Ada contoh aplikasi atau cara lain yang bisa dijadikan referensi?
+    validations:
+      required: false
