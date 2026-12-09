@@ -21,3 +21,28 @@
 .bug-button span{color:#ff9aa7}
 .feature-button{border-color:#315f72;background:#102b3a}
 @media(max-width:360px){.feedback-actions{grid-template-columns:1fr}.feedback-button{min-height:42px}}
+
+/* Liquid glass interface */
+:root{--glass:rgba(17,39,66,.58);--glass-border:rgba(150,215,255,.2)}
+body{background:radial-gradient(ellipse at 12% 0%,rgba(29,129,214,.28),transparent 42%),radial-gradient(ellipse at 88% 28%,rgba(46,214,225,.13),transparent 36%),#050d1b}
+.panel{background:linear-gradient(135deg,rgba(25,54,85,.62),rgba(9,24,43,.58));backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);border:1px solid var(--glass-border);box-shadow:0 18px 45px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.07)}
+.input-line input,.custom-line input,.custom-line select,.keypad,.secondary-button,.copy-button{background:rgba(4,17,33,.48);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:rgba(142,205,255,.22)}
+.app-icon{border:1px solid rgba(178,231,255,.4);box-shadow:0 8px 28px rgba(20,160,255,.22)}
+.tools-panel .tool-row{display:flex;align-items:end;gap:9px;margin-top:12px}
+.tool-row label{display:flex;flex:1;min-width:0;flex-direction:column;gap:6px;color:var(--muted);font-size:11px;font-weight:700}
+.tool-row select{width:100%;height:40px;padding:0 9px;border:1px solid var(--glass-border);border-radius:9px;background:rgba(4,17,33,.62);color:var(--text);font-size:11px}
+.tool-row .secondary-button{min-height:40px;white-space:nowrap}
+.digit-guide{margin-top:13px;padding:12px;border:1px solid var(--glass-border);border-radius:12px;background:rgba(67,173,226,.07)}
+.digit-guide strong{font-size:11px;color:var(--cyan)}.digit-guide p{font:11px/1.7 ui-monospace,monospace;color:var(--muted);margin:6px 0 0;overflow-wrap:anywhere}
+.text-button{border:0;background:transparent;color:var(--cyan);font-size:11px;font-weight:800}
+.history-list{display:grid;gap:7px;margin-top:12px}
+.history-item{display:flex;flex-direction:column;gap:5px;text-align:left;padding:11px;border:1px solid var(--glass-border);border-radius:10px;background:rgba(7,25,44,.48);color:var(--text)}
+.history-item strong{font-size:13px}.history-item span{font:10px/1.5 ui-monospace,monospace;color:var(--muted);overflow-wrap:anywhere}
+.light-theme{color-scheme:light;--bg:#eaf3fb;--text:#10243b;--muted:#526a83;--line:#c2d6e8;--cyan:#087ca4;background:radial-gradient(ellipse at 12% 0%,rgba(67,177,235,.22),transparent 42%),#eaf3fb;color:var(--text)}
+.light-theme .panel{background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(226,241,251,.65));border-color:rgba(85,135,175,.25);box-shadow:0 14px 35px rgba(33,77,110,.12),inset 0 1px white}
+.light-theme .input-line input,.light-theme .custom-line input,.light-theme .custom-line select,.light-theme .tool-row select{background:rgba(255,255,255,.72);color:var(--text);border-color:#b8d0e3}
+.light-theme .secondary-button,.light-theme .copy-button,.light-theme .history-item{background:rgba(255,255,255,.62);color:var(--text);border-color:#b8d0e3}
+.light-theme .keypad{background:rgba(239,248,255,.7);border-color:#b8d0e3}
+.light-theme .key-button{background:rgba(255,255,255,.85);color:#17344f;border-color:#b8d0e3}
+.light-theme .steps-content li{color:#29445e}
+@media(max-width:430px){.tools-panel .tool-row{flex-wrap:wrap}.tool-row label{min-width:calc(50% - 6px)}.tool-row .secondary-button{flex:1}}
