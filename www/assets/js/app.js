@@ -10,6 +10,11 @@ const keypad = document.getElementById("keypad");
 const customKeypad = document.getElementById("custom-keypad");
 const stepsContent = document.getElementById("steps-content");
 const toast = document.getElementById("toast");
+const sourceBase = document.getElementById("source-base");
+const targetBase = document.getElementById("target-base");
+const historyList = document.getElementById("history-list");
+const HISTORY_KEY = "basisx-history-v1";
+let lastHistoryValue = null;
 let toastTimer;
 let activeKeypadField = null;
 let activeKeypadInput = null;
@@ -33,15 +38,36 @@ function showError(key, message) {
   document.getElementById(key + "-error").textContent = message;
 }
 function renderSteps(value) {
-  const absolute = value < 0n ? -value : value;
-  if (absolute.toString(2).length > 32) {
-    stepsContent.innerHTML = '<p class="empty-state">Langkah pembagian ditampilkan untuk angka maksimal 32 bit. Hasil konversi tetap akurat untuk angka yang lebih besar.</p>';
-    return;
+  const base = Number(targetBase.value);
+  const negative = value < 0n;
+  let current = negative ? -value : value;
+  const digits = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  const rows = [];
+  if (current === 0n) rows.push({n:"0",q:"0",r:"0"});
+  while (current > 0n && rows.length < 500) {
+    const q = current / BigInt(base), r = current % BigInt(base);
+    rows.push({n:current.toString(),q:q.toString(),r:digits[Number(r)]});
+    current = q;
   }
-  const rows = getBinarySteps(value);
-  const items = rows.map((row) => '<li>' + row.dividend + ' ÷ 2 = ' + row.quotient + ', sisa <strong>' + row.remainder + '</strong></li>').join("");
-  const result = formatInBase(value, 2);
-  stepsContent.innerHTML = '<ol>' + items + '</ol><p class="steps-note">Baca sisa pembagian dari bawah ke atas. Hasil biner: <strong>' + result + '</strong>' + (value < 0n ? ' (nilai negatif)' : '') + '.</p>';
+  const items = rows.map(row => '<li><span>'+row.n+'</span> ÷ '+base+' = '+row.q+'，余 '+ '<strong>'+row.r+'</strong></li>').join("");
+  const result = formatInBase(value, base, false);
+  stepsContent.innerHTML = '<p class="steps-note">Metode pembagian berulang dengan basis tujuan '+base+'. Setiap sisa pembagian menjadi digit hasil.</p><ol>'+items+'</ol><p class="steps-note">Baca sisa dari bawah ke atas'+(negative?' lalu tambahkan tanda minus':'')+'. Hasil basis '+base+': <strong>'+result+'</strong>.</p>';
+  if (rows.length >= 500 && current > 0n) stepsContent.insertAdjacentHTML("beforeend", '<p class="empty-state">Langkah dibatasi 500 baris untuk menjaga tampilan tetap ringan.</p>');
+}
+function getHistory() { try { return JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]"); } catch { return []; } }
+function saveHistory(value) {
+  const item={value:value.toString(),decimal:formatInBase(value,10,false),binary:formatInBase(value,2),octal:formatInBase(value,8,false),hex:formatInBase(value,16,false),time:Date.now()};
+  const list=getHistory().filter(x=>x.value!==item.value); list.unshift(item);
+  localStorage.setItem(HISTORY_KEY,JSON.stringify(list.slice(0,20))); renderHistory();
+}
+function renderHistory() {
+  const list=getHistory();
+  historyList.innerHTML=list.length?list.map((x,i)=>'<button type="button" class="history-item" data-history="'+i+'"><strong>'+x.decimal+'</strong><span>BIN '+x.binary+' · OCT '+x.octal+' · HEX '+x.hex+'</span></button>').join(""):'<p class="empty-state">Belum ada riwayat.</p>';
+}
+function updateDigitGuide() {
+  const b=Number(sourceBase.value), chars="0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  document.getElementById("digit-guide-title").textContent="Panduan digit · Basis "+b;
+  document.getElementById("digit-guide-text").textContent="Digit valid: "+chars.slice(0,b).split("").join("  ") + (b>10?". Huruf A–"+chars[b-1]+" mewakili nilai 10–"+(b-1)+".":".");
 }
 function resetDerived(source) {
   for (const key of Object.keys(BASES)) if (key !== source) fields[key].value = "";
@@ -69,7 +95,8 @@ function updateFrom(sourceKey) {
   customInput.value = "";
   for (const key of Object.keys(BASES)) if (key !== sourceKey) fields[key].value = formatInBase(value, BASES[key]);
   customResult.value = formatInBase(value, Number(customBase.value));
-  renderSteps(value);
+  sourceBase.value=String(BASES[sourceKey]); renderSteps(value); updateDigitGuide();
+  if (lastHistoryValue !== value.toString()) { saveHistory(value); lastHistoryValue=value.toString(); }
 }
 function updateFromCustom() {
   const raw = customInput.value;
@@ -86,7 +113,8 @@ function updateFromCustom() {
     clearErrors();
     for (const key of Object.keys(BASES)) fields[key].value = formatInBase(value, BASES[key]);
     customResult.value = formatInBase(value, Number(customBase.value));
-    renderSteps(value);
+    sourceBase.value=String(Number(customBase.value)); renderSteps(value); updateDigitGuide();
+    if (lastHistoryValue !== value.toString()) { saveHistory(value); lastHistoryValue=value.toString(); }
   } catch (error) {
     customError.textContent = error.message;
     customResult.value = "";
@@ -172,7 +200,7 @@ document.getElementById("reset-button").addEventListener("click", () => {
   customInput.value = ""; customResult.value = ""; customBase.value = "2";
   customError.textContent = ""; clearErrors(); hideKeypad();
   stepsContent.innerHTML = '<p class="empty-state">Masukkan angka untuk melihat proses konversi desimal ke biner.</p>';
-  fields.decimal.focus();
+  lastHistoryValue=null; fields.decimal.focus();
 });
 function notify(message) {
   toast.textContent = message; toast.classList.add("show");
@@ -196,3 +224,41 @@ document.querySelectorAll("[data-copy]").forEach((button) => {
     } catch { notify("Tidak dapat menyalin pada perangkat ini."); }
   });
 });
+
+document.getElementById("swap-bases").addEventListener("click",()=>{
+  const a=sourceBase.value; sourceBase.value=targetBase.value; targetBase.value=a; updateDigitGuide();
+  const active=Object.keys(BASES).find(k=>fields[k].value.trim());
+  if(active){try{renderSteps(parseInBase(fields[active].value,BASES[active]));}catch{}}
+});
+sourceBase.addEventListener("change",updateDigitGuide);
+targetBase.addEventListener("change",()=>{
+  const active=Object.keys(BASES).find(k=>fields[k].value.trim());
+  if(active){try{renderSteps(parseInBase(fields[active].value,BASES[active]));}catch{}}
+  else if(customInput.value.trim()){try{renderSteps(parseInBase(customInput.value,Number(customBase.value)));}catch{}}
+});
+document.getElementById("copy-all").addEventListener("click",async()=>{
+  const lines=Object.entries(BASES).map(([k,b])=>k.toUpperCase()+" (basis "+b+"): "+(fields[k].value||"—"));
+  lines.push("CUSTOM (basis "+customBase.value+"): "+(customResult.value||"—"));
+  try{await copyText(lines.join("\n"));notify("Semua hasil berhasil disalin.");}catch{notify("Tidak dapat menyalin hasil.");}
+});
+document.getElementById("theme-toggle").addEventListener("click",()=>{
+  const light=document.body.classList.toggle("light-theme");
+  localStorage.setItem("basisx-theme",light?"light":"dark");
+  document.getElementById("theme-toggle").textContent=light?"☾ Tema gelap":"☼ Tema terang";
+});
+if(localStorage.getItem("basisx-theme")==="light"){document.body.classList.add("light-theme");document.getElementById("theme-toggle").textContent="☾ Tema gelap";}
+document.getElementById("example-select").addEventListener("change",e=>{document.getElementById("load-example").dataset.value=e.target.value;});
+document.getElementById("load-example").addEventListener("click",()=>{
+  const value=document.getElementById("example-select").value;
+  if(value===""){notify("Pilih contoh angka terlebih dahulu.");return;}
+  fields.decimal.value=value; updateFrom("decimal"); fields.decimal.focus();
+});
+historyList.addEventListener("click",e=>{
+  const button=e.target.closest("[data-history]");if(!button)return;
+  const item=getHistory()[Number(button.dataset.history)];if(!item)return;
+  fields.decimal.value=item.decimal;updateFrom("decimal");notify("Riwayat dimuat.");
+});
+document.getElementById("clear-history").addEventListener("click",()=>{
+  localStorage.removeItem(HISTORY_KEY);renderHistory();notify("Riwayat dihapus.");
+});
+renderHistory();updateDigitGuide();
