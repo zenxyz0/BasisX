@@ -3,12 +3,18 @@
 Konverter basis bilangan ringan dan offline. Mendukung biner (2), oktal (8), desimal (10), heksadesimal (16), serta basis kustom 2–36.
 
 ## Fitur
-- Konversi langsung antarbasis.
+- Konversi langsung antara basis bilangan yang didukung.
 - Bilangan negatif dan bilangan besar menggunakan JavaScript BigInt.
-- Validasi digit berdasarkan basis.
-- Salin hasil ke clipboard.
-- Langkah pembagian desimal ke biner untuk angka hingga 32 bit.
-- Berjalan lokal tanpa CDN atau koneksi internet.
+- Validasi digit sesuai basis yang dipilih.
+- Riwayat konversi untuk melihat hasil sebelumnya.
+- Tukar basis input dan output dengan cepat.
+- Salin hasil konversi maupun seluruh hasil yang tersedia.
+- Tema terang dan gelap.
+- Panduan digit yang valid untuk setiap basis.
+- Contoh angka untuk mencoba konversi tanpa mengetik.
+- Langkah konversi yang menampilkan proses perhitungan sesuai basis tujuan.
+- Antarmuka bergaya Liquid Glass.
+- Berjalan secara lokal tanpa CDN atau koneksi internet.
 
 ## Menjalankan versi web
 Buka `www/index.html` melalui server lokal statis. Tidak ada proses build frontend.
