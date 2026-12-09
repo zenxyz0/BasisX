@@ -52,6 +52,17 @@
       <div class="custom-line custom-result-line"><input id="custom-result" readonly tabindex="-1" title="Hasil otomatis. Ketik pada kolom Masukkan angka." aria-label="Hasil otomatis konversi basis kustom" placeholder="Hasil otomatis (read-only)"><button class="copy-button" type="button" data-copy="custom-result" aria-label="Salin hasil basis kustom">Salin</button></div>
     </section>
 
+    <section class="panel tools-panel" aria-labelledby="tools-title">
+      <div class="section-heading"><div><p class="eyebrow">KONTROL TAMBAHAN</p><h2 id="tools-title">Alat konversi</h2></div></div>
+      <div class="tool-row"><label>Basis asal<select id="source-base"><option value="2">Biner · 2</option><option value="8">Oktal · 8</option><option value="10" selected>Desimal · 10</option><option value="16">Heksadesimal · 16</option></select></label><button id="swap-bases" class="secondary-button" type="button" aria-label="Tukar basis asal dan tujuan">⇄ Tukar basis</button><label>Basis tujuan<select id="target-base"><option value="2" selected>Biner · 2</option><option value="8">Oktal · 8</option><option value="10">Desimal · 10</option><option value="16">Heksadesimal · 16</option></select></label></div>
+      <div class="tool-row"><button id="copy-all" class="secondary-button" type="button">▣ Salin semua hasil</button><button id="theme-toggle" class="secondary-button" type="button">☼ Tema terang</button></div>
+      <div class="tool-row"><label>Contoh angka<select id="example-select"><option value="">Pilih contoh...</option><option value="42">42 (desimal)</option><option value="255">255 (desimal)</option><option value="1024">1024 (desimal)</option><option value="-25">−25 (desimal)</option></select></label><button id="load-example" class="secondary-button" type="button">Coba contoh</button></div>
+      <div class="digit-guide"><strong id="digit-guide-title">Panduan digit</strong><p id="digit-guide-text">Pilih basis untuk melihat digit yang valid.</p></div>
+    </section>
+    <section class="panel history-panel" aria-labelledby="history-title">
+      <div class="section-heading"><div><p class="eyebrow">TERSIMPAN DI PERANGKAT</p><h2 id="history-title">Riwayat konversi</h2></div><button id="clear-history" class="text-button" type="button">Hapus</button></div>
+      <div id="history-list" class="history-list"><p class="empty-state">Belum ada riwayat.</p></div>
+    </section>
     <section class="panel steps-panel" aria-labelledby="steps-title">
       <div class="section-heading"><div><p class="eyebrow">CARA KERJA</p><h2 id="steps-title">Langkah konversi</h2></div></div>
       <div id="steps-content" class="steps-content"><p class="empty-state">Masukkan angka untuk melihat proses konversi desimal ke biner.</p></div>
