@@ -13,6 +13,8 @@ const toast = document.getElementById("toast");
 const sourceBase = document.getElementById("source-base");
 const targetBase = document.getElementById("target-base");
 const historyList = document.getElementById("history-list");
+const directInput = document.getElementById("direct-input");
+const directOutput = document.getElementById("direct-output");
 const HISTORY_KEY = "basisx-history-v1";
 let lastHistoryValue = null;
 let toastTimer;
@@ -225,17 +227,22 @@ document.querySelectorAll("[data-copy]").forEach((button) => {
   });
 });
 
+function updateDirectConversion(){
+  if(!directInput.value.trim()){directOutput.value="";return;}
+  try{
+    const value=parseInBase(directInput.value,Number(sourceBase.value));
+    directOutput.value=formatInBase(value,Number(targetBase.value),false);
+    document.getElementById("digit-guide-text").textContent="Digit valid untuk basis asal "+sourceBase.value+": "+"0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ".slice(0,Number(sourceBase.value)).split("").join("  ")+".";
+  }catch(error){directOutput.value="";document.getElementById("digit-guide-text").textContent=error.message;}
+}
 document.getElementById("swap-bases").addEventListener("click",()=>{
-  const a=sourceBase.value; sourceBase.value=targetBase.value; targetBase.value=a; updateDigitGuide();
-  const active=Object.keys(BASES).find(k=>fields[k].value.trim());
-  if(active){try{renderSteps(parseInBase(fields[active].value,BASES[active]));}catch{}}
+  const a=sourceBase.value; sourceBase.value=targetBase.value; targetBase.value=a;
+  const old=directInput.value;directInput.value=directOutput.value;directOutput.value=old;
+  updateDigitGuide();updateDirectConversion();
 });
-sourceBase.addEventListener("change",updateDigitGuide);
-targetBase.addEventListener("change",()=>{
-  const active=Object.keys(BASES).find(k=>fields[k].value.trim());
-  if(active){try{renderSteps(parseInBase(fields[active].value,BASES[active]));}catch{}}
-  else if(customInput.value.trim()){try{renderSteps(parseInBase(customInput.value,Number(customBase.value)));}catch{}}
-});
+sourceBase.addEventListener("change",()=>{updateDigitGuide();updateDirectConversion();});
+targetBase.addEventListener("change",updateDirectConversion);
+directInput.addEventListener("input",updateDirectConversion);
 document.getElementById("copy-all").addEventListener("click",async()=>{
   const lines=Object.entries(BASES).map(([k,b])=>k.toUpperCase()+" (basis "+b+"): "+(fields[k].value||"—"));
   lines.push("CUSTOM (basis "+customBase.value+"): "+(customResult.value||"—"));
