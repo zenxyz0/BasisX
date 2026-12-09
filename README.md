@@ -16,17 +16,6 @@ Konverter basis bilangan ringan dan offline. Mendukung biner (2), oktal (8), des
 - Antarmuka bergaya Liquid Glass.
 - Berjalan secara lokal tanpa CDN atau koneksi internet.
 
-## Menjalankan versi web
-Buka `www/index.html` melalui server lokal statis. Tidak ada proses build frontend.
-
-## Menjalankan pengujian
-Memerlukan Node.js 20 atau lebih baru.
-
-```bash
-npm install
-npm test
-```
-
 ## Build APK Android
 Memerlukan Node.js 20+, Java 21, Android SDK, dan Android Build Tools.
 
